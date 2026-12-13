@@ -7,10 +7,10 @@
     {
       "name": "QuickerNesHawk (translation and integration)",
       "license": "MIT",
-      "url": "https://github.com/ToolAssisted-run/chimera-core-neshawk",
+      "url": "https://github.com/ToolAssisted-run/chimera-core-quickerneshawk",
       "commit": "{selfCommit}",
       "file": "LICENSE",
-      "sourceUrl": "https://github.com/ToolAssisted-run/chimera-core-neshawk/archive/{commit}.tar.gz"
+      "sourceUrl": "https://github.com/ToolAssisted-run/chimera-core-quickerneshawk/archive/{commit}.tar.gz"
     },
     {
       "name": "An NES controller, a photograph (pictures/nes-controller.png)",

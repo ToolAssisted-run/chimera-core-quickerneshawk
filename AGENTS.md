@@ -6,7 +6,8 @@ for tool-assisted speedruns. It produces one file,
 `quickerneshawk.chimeraCore`: the emulator built as a sandboxed guest
 (`core.wbx`) plus the declarations Chimera reads. Chimera's sandbox, miniBox,
 runs that guest on Linux and on Windows. The GitHub repository is
-`chimera-core-neshawk`; the core's id is `quickerneshawk`. The scripts say
+`chimera-core-quickerneshawk` (named `chimera-core-neshawk` until 2026-12-13;
+the old name redirects), and the core's id is `quickerneshawk`. The scripts say
 "miniHawk" where they mean the Chimera checkout.
 
 ## Layout

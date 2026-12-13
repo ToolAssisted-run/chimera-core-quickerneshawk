@@ -13,7 +13,7 @@ emulator rather than on a faster approximation.
 This repository is also the QuickerNesHawk core of [Chimera](https://github.com/ToolAssisted-run/chimera),
 a frontend for tool-assisted speedruns; the port lives in [`waterbox/`](waterbox). The core is one
 file, `quickerneshawk.chimeraCore`. Chimera downloads nothing: get the package from this
-repository's [Releases](https://github.com/ToolAssisted-run/chimera-core-neshawk/releases) page, or
+repository's [Releases](https://github.com/ToolAssisted-run/chimera-core-quickerneshawk/releases) page, or
 build it, and put it in Chimera's `cores` folder (the folder beside Chimera's program, or the one chosen
 in Tools > Core Manager... > Change folder...). Tools > Core Manager... lists what is there.
 

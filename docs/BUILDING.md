@@ -10,7 +10,7 @@ disagree, the workflow is right.
 Placeholders used below:
 
 - `<repo>` - the checkout of this repository. Its GitHub repository is
-  `ToolAssisted-run/chimera-core-neshawk`; the core's id is `quickerneshawk`.
+  `ToolAssisted-run/chimera-core-quickerneshawk`; the core's id is `quickerneshawk`.
   Commands run from `<repo>` unless a block says otherwise.
 - `<chimera>` - a checkout of https://github.com/ToolAssisted-run/chimera.
 - `<miniBox>` - `<chimera>/extern/chimera-common-minibox`, a git submodule
@@ -56,7 +56,7 @@ This repository has no submodules. The workflow uses `actions/checkout@v6`
 with no submodule option:
 
 ```sh
-git clone https://github.com/ToolAssisted-run/chimera-core-neshawk.git
+git clone https://github.com/ToolAssisted-run/chimera-core-quickerneshawk.git
 ```
 
 A Chimera checkout. CI builds against Chimera's `main` branch
@@ -206,7 +206,7 @@ The same package file works on Linux and on Windows. The guest inside it is
 run by Chimera's sandbox (miniBox) on either.
 
 Packages built by CI are on this repository's Releases page,
-https://github.com/ToolAssisted-run/chimera-core-neshawk/releases : dated
+https://github.com/ToolAssisted-run/chimera-core-quickerneshawk/releases : dated
 `nightly-YYYY-MM-DD` releases. The asset is named
 `quickerneshawk-<version>-x86_64.chimeraCore`. Download it and put it in the `Cores`
 folder.

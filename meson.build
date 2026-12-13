@@ -1,4 +1,4 @@
-# chimera-core-neshawk: the C++ NesHawk in miniBox's sandbox, as a Chimera core.
+# chimera-core-quickerneshawk: the C++ NesHawk in miniBox's sandbox, as a Chimera core.
 #
 # One build description, three flavors, chosen by how it is configured:
 #
