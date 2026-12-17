@@ -73,17 +73,26 @@ jobs:
         working-directory: minihawk-checkout
         run: git submodule update --init extern/chimera-common-minibox
 
+      - name: Which Meson and miniBox the runner has
+        id: toolchain
+        run: |
+          echo "meson=$(meson --version)" >> "$GITHUB_OUTPUT"
+          echo "minibox=$(git -C minihawk-checkout/extern/chimera-common-minibox rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
       # The C++ guest toolchain (musl + libstdc++ built for the sandbox) is the slow part of the
       # build and changes only when miniBox does.
       - name: Cache the guest toolchain
         uses: actions/cache@v4
         with:
           path: minihawk-checkout/extern/chimera-common-minibox/build/meson-cpp
-          key: guest-cpp-${{ runner.os }}-${{ matrix.arch }}-${{ hashFiles('minihawk-checkout/extern/chimera-common-minibox/.git') }}-${{ hashFiles('minihawk-checkout/extern/chimera-common-minibox/meson.build') }}
+          key: guest-cpp-meson${{ steps.toolchain.outputs.meson }}-${{ github.repository }}-${{ runner.os }}-${{ matrix.arch }}-${{ steps.toolchain.outputs.minibox }}
 
       - name: Build miniBox (host + C++ guest toolchain)
         run: |
           mb="$PWD/minihawk-checkout/extern/chimera-common-minibox"
+          if [ -f "$mb/build/meson-cpp/build.ninja" ] && ! grep -qF "$mb" "$mb/build/meson-cpp/build.ninja"; then
+            rm -rf "$mb/build/meson-cpp"
+          fi
           [ -f "$mb/build/meson-cpp/build.ninja" ] || meson setup "$mb/build/meson-cpp" "$mb" -Dguest_cpp=true
           meson compile -C "$mb/build/meson-cpp"
 
@@ -98,10 +107,8 @@ jobs:
           mb="$PWD/minihawk-checkout/extern/chimera-common-minibox"
           sh waterbox/setup-guest.sh -m "$mb"
           ninja -C build/meson-guest core.wbx
-          # an aarch64 guest reads its thread pointer from the machine's slot, not
-          # TPIDR_EL0 (miniBox's MACHINE-SPEC, "aarch64"); the host refuses one not rewritten so
           mb="$(sed -n "s/^minibox_dir = '\(.*\)'$/\1/p" build/guest-cross.ini)"
-          [ "$(uname -m)" = x86_64 ] || python3 "$mb/source/guest/wbx-tp-rewrite.py" build/meson-guest/core.wbx
+          python3 "$mb/source/guest/wbx-tp-rewrite.py" build/meson-guest/core.wbx
 
       - name: Core gate over the free-to-distribute roms
         run: ./waterbox/run-gate.sh
@@ -155,15 +162,24 @@ jobs:
       - name: Build Chimera (the engine, chimera-run and the window)
         run: minihawk-checkout/tools/ci-chimera.sh "$HOME/qt"
 
+      - name: Which Meson and miniBox the runner has
+        id: toolchain
+        run: |
+          echo "meson=$(meson --version)" >> "$GITHUB_OUTPUT"
+          echo "minibox=$(git -C minihawk-checkout/extern/chimera-common-minibox rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
       - name: Cache the guest toolchain
         uses: actions/cache@v4
         with:
           path: minihawk-checkout/extern/chimera-common-minibox/build/meson-cpp
-          key: guest-cpp-${{ runner.os }}-${{ matrix.arch }}-${{ hashFiles('minihawk-checkout/extern/chimera-common-minibox/.git') }}-${{ hashFiles('minihawk-checkout/extern/chimera-common-minibox/meson.build') }}
+          key: guest-cpp-meson${{ steps.toolchain.outputs.meson }}-${{ github.repository }}-${{ runner.os }}-${{ matrix.arch }}-${{ steps.toolchain.outputs.minibox }}
 
       - name: Build miniBox (host + C++ guest toolchain)
         run: |
           mb="$PWD/minihawk-checkout/extern/chimera-common-minibox"
+          if [ -f "$mb/build/meson-cpp/build.ninja" ] && ! grep -qF "$mb" "$mb/build/meson-cpp/build.ninja"; then
+            rm -rf "$mb/build/meson-cpp"
+          fi
           [ -f "$mb/build/meson-cpp/build.ninja" ] || meson setup "$mb/build/meson-cpp" "$mb" -Dguest_cpp=true
           meson compile -C "$mb/build/meson-cpp"
 
